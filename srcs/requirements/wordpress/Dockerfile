@@ -1,5 +1,7 @@
 FROM debian:bookworm
 
+ARG WORDPRESS_VERSION=6.8.2
+
 RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y \
@@ -21,11 +23,15 @@ RUN mkdir -p /run/php \
     && chown -R www-data:www-data /run/php
 
 # Baixar e instalar WordPress dentro de /run/php
-RUN curl -o wordpress.tar.gz https://wordpress.org/latest.tar.gz \
+RUN curl -fL -o wordpress.tar.gz "https://wordpress.org/wordpress-${WORDPRESS_VERSION}.tar.gz" \
     && tar -xzf wordpress.tar.gz \
     && rm wordpress.tar.gz \
     && cp -r wordpress/* /run/php \
     && rm -rf wordpress
+
+# Instalar WP-CLI usado pelo script de configuracao
+RUN curl -o /usr/local/bin/wp https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
+    && chmod +x /usr/local/bin/wp
 
 # Permissões
 RUN chown -R www-data:www-data /run/php
@@ -39,4 +45,4 @@ RUN chmod +x /usr/local/bin/setup.sh
 
 EXPOSE 9000
 
-CMD ["php-fpm8.2", "-F"]
+CMD ["/usr/local/bin/setup.sh"]

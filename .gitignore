@@ -1,0 +1,7 @@
+# Local environment credentials
+.env
+srcs/.env
+
+# Runtime data
+/data/
+*.log

@@ -1,5 +1,7 @@
 services:
   nginx:
+    image: nginx:v1.0
+    pull_policy: build
     build: ./requirements/nginx
     container_name: nginx
     depends_on:
@@ -15,6 +17,8 @@ services:
       - .env
 
   wordpress:
+    image: wordpress:v1.0
+    pull_policy: build
     build: ./requirements/wordpress
     container_name: wordpress
     depends_on:
@@ -28,6 +32,8 @@ services:
       - .env
 
   mariadb:
+    image: mariadb:v1.0
+    pull_policy: build
     build: ./requirements/mariadb
     container_name: mariadb
     volumes:

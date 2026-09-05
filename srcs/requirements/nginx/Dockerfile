@@ -15,7 +15,7 @@ RUN openssl req -x509 -nodes -days 365 \
     -newkey rsa:2048 \
     -keyout /etc/nginx/ssl/key.pem \
     -out /etc/nginx/ssl/cert.pem \
-    -subj "/C=PT/ST=Porto/L=Porto/O=42/OU=Inception/CN=alde-alm.42.fr"
+    -subj "/C=PT/ST=Porto/L=Porto/O=42Porto/OU=Inception/CN=alde-alm.42.fr"
 
 # Diretório do WordPress (volume)
 RUN mkdir -p /run/php

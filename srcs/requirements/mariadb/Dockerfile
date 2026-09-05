@@ -5,15 +5,16 @@ RUN apt-get update \
     && apt-get install -y mariadb-server \
     && rm -rf /var/lib/apt/lists/*
 
-# Diretório de dados (será substituído pelo volume wp_db)
+# Diretório de dados
 RUN mkdir -p /var/lib/mysql \
     && chown -R mysql:mysql /var/lib/mysql
 
-# Copiar script de inicialização
-COPY tools/mariadb-init.sh /usr/local/bin/mariadb-init.sh
-RUN chmod +x /usr/local/bin/mariadb-init.sh
+# Diretório do socket
+RUN mkdir -p /run/mysqld \
+    && chown -R mysql:mysql /run/mysqld
 
-EXPOSE 3306
+# Copia script de inicialização
+COPY tools/mariadb-init.sh .
+RUN chmod +x ./mariadb-init.sh
 
-# Executa MariaDB como PID 1
-CMD ["mysqld"]
+ENTRYPOINT ["./mariadb-init.sh"]
