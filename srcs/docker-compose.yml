@@ -1,0 +1,58 @@
+services:
+  nginx:
+    build: ./requirements/nginx
+    container_name: nginx
+    depends_on:
+      - wordpress
+    ports:
+      - "443:443"
+    volumes:
+      - wp_files:/run/php
+    networks:
+      - inception_network
+    restart: always
+    env_file:
+      - .env
+
+  wordpress:
+    build: ./requirements/wordpress
+    container_name: wordpress
+    depends_on:
+      - mariadb
+    volumes:
+      - wp_files:/run/php
+    networks:
+      - inception_network
+    restart: always
+    env_file:
+      - .env
+
+  mariadb:
+    build: ./requirements/mariadb
+    container_name: mariadb
+    volumes:
+      - wp_db:/var/lib/mysql
+    networks:
+      - inception_network
+    restart: always
+    env_file:
+      - .env
+
+volumes:
+  wp_db:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/alde-alm/data/db
+
+  wp_files:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/alde-alm/data/wp
+
+networks:
+  inception_network:
+    driver: bridge
