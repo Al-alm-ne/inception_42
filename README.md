@@ -135,12 +135,10 @@ See [USER_DOC.md](USER_DOC.md) for operational instructions and
 - [WP-CLI documentation](https://developer.wordpress.org/cli/commands/)
 - [PHP-FPM documentation](https://www.php.net/manual/en/install.fpm.php)
 - [OpenSSL documentation](https://docs.openssl.org/)
+- [A Docker Visual Guide](https://learn-how-docker-works.vercel.app)
 
 ### Use of AI
 
-AI was used to help draft and organize this documentation, explain Docker concepts,
-and check that the documented commands and service descriptions match the repository
-files. The project implementation, configuration choices, scripts, and final review
-remain tied to the contents of this repository.
-# inception_42
-inception
+1. Help draft and organize this documentation, explain Docker concepts, and check that the documented commands and service descriptions match the repository files. 
+2. Identify, explain and propose solutions for some errors encountered during the project.
+3. Analyze and criticize the last written code. AI reviewed the project and pointed out some minor improvemets that could be made.
