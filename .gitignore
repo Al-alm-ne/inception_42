@@ -5,6 +5,3 @@ srcs/.env
 # Runtime data
 /data/
 *.log
-
-# Eval sheet
-Eval_sheet.txt

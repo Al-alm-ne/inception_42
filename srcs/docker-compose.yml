@@ -23,6 +23,8 @@ services:
     container_name: wordpress
     depends_on:
       - mariadb
+    # ports:
+    #   - "9000:9000"
     volumes:
       - wp_files:/run/php
     networks:
@@ -36,6 +38,8 @@ services:
     pull_policy: build
     build: ./requirements/mariadb
     container_name: mariadb
+    # ports:
+    #   - "3306:3306"
     volumes:
       - wp_db:/var/lib/mysql
     networks:

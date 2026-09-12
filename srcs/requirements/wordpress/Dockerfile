@@ -45,4 +45,6 @@ RUN chmod +x /usr/local/bin/setup.sh
 
 EXPOSE 9000
 
+# EXPOSE 9001
+
 CMD ["/usr/local/bin/setup.sh"]
